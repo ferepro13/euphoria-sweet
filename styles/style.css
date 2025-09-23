@@ -104,7 +104,7 @@ header {
 .logo img {height: 50px; width: 50px; border-radius: 50%; margin: 2px 10px;}as
 
 nav ul { display: flex; list-style: none; background: var(--rosa-claro);}
-nav ul li { margin-left: 30px; justify-content:center; align-content:center;}
+nav ul li { margin: 0 auto; justify-content:center; align-content:center; background:red;}
 nav ul li a { font-weight: 600; transition: color 0.3s; align-content:center; justify-content:center;}
 nav ul li a:hover { color: var(--rosa-oscuro); }
 
