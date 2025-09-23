@@ -105,7 +105,7 @@ header {
 
 nav ul { display: flex; list-style: none; align-items:center;justify-content:center;}
 nav ul li { display:flex; background: linear-gradient(90deg, var(--blanco), var(--rosa-claro), var(--blanco)); justify-content:center;align-items:center;}
-nav ul li a { display:flex; font-weight: 600; transition: color 0.3s; background:red;align-items:center;justify-content:center;}
+nav ul li a { display:flex; font-weight: 600; transition: color 0.3s;align-items:center;justify-content:center;}
 nav ul li a:hover { color: var(--rosa-oscuro); }
 
 .mobile-menu { display: none; font-size: 1.5rem; cursor: pointer; z-index: 2001;}
