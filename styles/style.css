@@ -103,8 +103,8 @@ header {
 .logo i { margin-right: 10px; color: var(--dorado); }
 .logo img {height: 50px; width: 50px; border-radius: 50%; margin: 2px 10px;}as
 
-nav ul { display: flex; list-style: none; background: green;}
-nav ul li { margin-left:100px; justify-content:center; align-content:center; justify-content:center; padding:0 30px; background:red;}
+nav ul { display: flex; list-style: none;}
+nav ul li { margin-left:100px; justify-content:center; align-content:center; justify-content:center; padding:0 auto; background: linear-gradient(90deg, var(--blanco), var(--rosa-claro), var(--blanco));}
 nav ul li a { font-weight: 600; transition: color 0.3s; align-content:center; justify-content:center;}
 nav ul li a:hover { color: var(--rosa-oscuro); }
 
