@@ -1,3 +1,4 @@
+<!-- mod visual para pastelería-->
 <!DOCTYPE html> 
 <html lang="es" itemscope itemtype="https://schema.org/LocalBusiness">
 <head>
@@ -6,19 +7,44 @@
     <meta name="description" content="Euphoria Sweet - Pastelería artesanal premium con ingredientes frescos y diseños personalizados para tus momentos especiales">
     <meta name="keywords" content="pastelería, tortas, postres, repostería, dulces, pasteles personalizados">
     <title itemprop="name">Euphoria Sweet - Delicias Artesanales</title>
+
+    <!-- Preload Hero Image -->
+    <link rel="preload" as="image" href="images/cake-y-cupcakes.jpg">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Euphoria Sweet - Pastelería artesanal premium">
+    <meta property="og:description" content="Endulza tus momentos especiales con tortas y postres personalizados en Matanzas.">
+    <meta property="og:image" content="images/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tusitio.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Euphoria Sweet - Pastelería artesanal premium">
+    <meta name="twitter:description" content="Delicias artesanales, frescas y personalizadas para cada ocasión.">
+    <meta name="twitter:image" content="images/logo.png">
+
+    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- AOS (Animate on Scroll) CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <!-- Styles (tu archivo) -->
     <link rel="stylesheet" href="styles/style.css">
 </head> 
 <body>
     <!-- Header -->
     <header>
-        <div class="header-container container">
+        <div class="header-container container" data-aos="fade-down" data-aos-duration="600">
             <div class="logo" aria-label="Euphoria Sweet logotipo">
-                <!--<i class="fas fa-birthday-cake" aria-hidden="true"></i>-->
-                <img src="images/logo.png">
+                <img src="images/page/logo.png" alt="Logo de Euphoria Sweet pastelería artesanal">
                 <span>Euphoria Sweet</span>
             </div>
             <div class="mobile-menu" aria-label="Abrir menú de navegación" role="button" tabindex="0">
@@ -36,12 +62,12 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero Section (GSAP animará h1, p y botones) -->
     <section class="hero" id="inicio">
         <div class="hero-content container">
-            <h1>Delicias Artesanales que Endulzan tus Momentos Especiales</h1>
-            <p>Pastelería premium con ingredientes frescos y diseños personalizados para hacer de tus celebraciones algo inolvidable.</p>
-            <div class="hero-buttons">
+            <h1 class="hero-title">Deliciosas Tartas que Endulzan tus Momentos Especiales</h1>
+            <p class="hero-sub">Pastelería premium con ingredientes de calidad y diseños personalizados para hacer de tus celebraciones algo único.</p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-duration="700" data-aos-offset="50">
                 <a href="#contacto" class="btn" aria-label="Ir al formulario de contacto">Encargar Ahora</a>
                 <a href="#productos" class="btn btn-secondary" aria-label="Ver catálogo de sabores">Ver Sabores</a>
             </div>
@@ -51,155 +77,193 @@
     <!-- Sección de Beneficios -->
     <section class="benefits" id="beneficios">
         <div class="container">
-            <h2>¿Por qué elegir Euphoria Sweet?</h2>
+            <h2 data-aos="fade-up" data-aos-duration="700">¿Por qué elegir Euphoria Sweet?</h2>
             <div class="benefits-grid">
-                <div class="benefit-card">
+                <div class="benefit-card" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700">
                     <div class="benefit-icon">
                         <i class="fas fa-leaf" aria-hidden="true"></i>
                     </div>
-                    <h3>Ingredientes Frescos</h3>
-                    <p>Utilizamos solo ingredientes 100% naturales y frescos, sin conservantes ni aditivos artificiales.</p>
+                    <h3>Ingredientes de Calidad</h3>
+                    <p>Utilizamos solo ingredientes con la mayor calidad, para lograr un sabor inolvidable.</p>
                 </div>
-                <div class="benefit-card">
+                <div class="benefit-card" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700">
                     <div class="benefit-icon">
                         <i class="fas fa-palette" aria-hidden="true"></i>
                     </div>
                     <h3>Personalización Creativa</h3>
                     <p>Creamos diseños únicos adaptados a tu personalidad y evento. ¡Tu imaginación es el límite!</p>
                 </div>
-                <div class="benefit-card">
+                <div class="benefit-card" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700">
                     <div class="benefit-icon">
                         <i class="fas fa-heart" aria-hidden="true"></i>
                     </div>
                     <h3>Hecho con Amor</h3>
-                    <p>Cada creación es elaborada artesanalmente con dedicación y pasión por la repostería.</p>
+                    <p>Cada creación es elaborada con dedicación y pasión por la repostería.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Galería de Productos -->
+    <!-- Galería de Productos (grid) -->
     <section class="products" id="productos">
         <div class="container">
-            <h2>Nuestros Productos Destacados</h2>
+            <h2 data-aos="fade-up" data-aos-duration="700">Nuestros Productos Destacados</h2>
             <div class="products-grid">
-                <div class="product-card" itemscope itemtype="https://schema.org/Product">
+                <div class="product-card" itemscope itemtype="https://schema.org/Product" data-aos="zoom-in" data-aos-delay="100">
                     <div class="product-image">
-                        <img src="images/euphoria-dulce-leche.jpg" alt="Torta Red Velvet" itemprop="image">
+                        <img src="images/products/euphoria-dulce-leche.jpg" alt="Torta Euphoria Dulce de Leche" itemprop="image" loading="lazy">
                     </div>
                     <div class="product-info">
                         <h3 itemprop="name">Euphoria Dulce de Leche</h3>
                         <p class="product-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                            <span itemprop="price" content="45.00">Desde $5000</span>
-                            <meta itemprop="priceCurrency" content="USD">
+                            <span itemprop="price" content="5000">Desde $5000</span>
+                            <meta itemprop="priceCurrency" content="CUP">
                         </p>
-                        <button class="product-btn" aria-label="Pedir Torta Red Velvet">Pedir Ahora</button>
+                        <button class="product-btn" aria-label="Pedir Euphoria Dulce de Leche">Pedir Ahora</button>
                     </div>
                 </div>
-                <div class="product-card" itemscope itemtype="https://schema.org/Product">
+
+                <div class="product-card" itemscope itemtype="https://schema.org/Product" data-aos="zoom-in" data-aos-delay="200">
                     <div class="product-image">
-                        <img src="images/euphoria-doble-chocolate.jpg" alt="Cupcakes Variados" itemprop="image">
+                        <img src="images/products/euphoria-doble-chocolate.jpg" alt="Torta Euphoria Doble Chocolate" itemprop="image" loading="lazy">
                     </div>
                     <div class="product-info">
                         <h3 itemprop="name">Euphoria Doble Chocolate</h3>
                         <p class="product-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                            <span itemprop="price" content="25.00">Desde $6000</span>
-                            <meta itemprop="priceCurrency" content="USD">
+                            <span itemprop="price" content="6000">Desde $7000</span>
+                            <meta itemprop="priceCurrency" content="CUP">
                         </p>
-                        <button class="product-btn" aria-label="Pedir Cupcakes Variados">Pedir Ahora</button>
+                        <button class="product-btn" aria-label="Pedir Euphoria Doble Chocolate">Pedir Ahora</button>
                     </div>
                 </div>
-                <div class="product-card" itemscope itemtype="https://schema.org/Product">
+
+                <div class="product-card" itemscope itemtype="https://schema.org/Product" data-aos="zoom-in" data-aos-delay="300">
                     <div class="product-image">
-                        <img src="images/euphoria-3-leches.jpg" alt="Torta de Chocolate" itemprop="image">
+                        <img src="images/products/euphoria-3-leches.jpg" alt="Torta Euphoria Tres Leches" itemprop="image" loading="lazy">
                     </div>
                     <div class="product-info">
                         <h3 itemprop="name">Euphoria Tres Leches</h3>
                         <p class="product-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                            <span itemprop="price" content="40.00">Desde $6000</span>
-                            <meta itemprop="priceCurrency" content="USD">
+                            <span itemprop="price" content="5500">Desde $6000</span>
+                            <meta itemprop="priceCurrency" content="CUP">
                         </p>
-                        <button class="product-btn" aria-label="Pedir Torta de Chocolate">Pedir Ahora</button>
+                        <button class="product-btn" aria-label="Pedir Euphoria Tres Leches">Pedir Ahora</button>
                     </div>
                 </div>
-                <div class="product-card" itemscope itemtype="https://schema.org/Product">
+
+                <div class="product-card" itemscope itemtype="https://schema.org/Product" data-aos="zoom-in" data-aos-delay="400">
                     <div class="product-image">
-                        <img src="images/tarta-boda.jpg" alt="Macarons Franceses" itemprop="image">
+                        <img src="images/products/tarta-boda.jpg" alt="Tarta de Boda Personalizada" itemprop="image" loading="lazy">
                     </div>
                     <div class="product-info">
                         <h3 itemprop="name">Tarta Boda Personalizada</h3>
                         <p class="product-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                            <span itemprop="price" content="30.00">Desde $15000</span>
-                            <meta itemprop="priceCurrency" content="USD">
+                            <span itemprop="price" content="15000">Desde $15000</span>
+                            <meta itemprop="priceCurrency" content="CUP">
                         </p>
-                        <button class="product-btn" aria-label="Pedir Macarons Franceses">Pedir Ahora</button>
+                        <button class="product-btn" aria-label="Pedir Tarta Boda Personalizada">Pedir Ahora</button>
                     </div>
+                </div>
+
+                <div class="product-card" itemscope itemtype="https://schema.org/Product" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="product-image">
+                        <img src="images/products/cupcakes.jpg" alt="Docena de Cupcakes Personalizados" itemprop="image" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 itemprop="name">Cupcakes Personalizados</h3>
+                        <p class="product-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                            <span itemprop="price" content="3000">$3000</span>
+                            <meta itemprop="priceCurrency" content="CUP">
+                        </p>
+                        <button class="product-btn" aria-label="Pedir Tarta Boda Personalizada">Pedir Ahora</button>
+                    </div>
+                </div>
+                 
+            </div>
+
+            <!-- Swiper Carousel: Galería horizontal de productos (sin botones de pedido) -->
+            <div class="products-carousel" aria-label="Galería de productos">
+                <div class="swiper-container" id="products-swiper" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
+                    <div class="swiper-wrapper">
+                        <!-- Slides -->
+                        <div class="swiper-slide">
+                            <img src="images/products/euphoria-dulce-leche.jpg" alt="Galería - Euphoria Dulce de Leche" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/butterflies-1.jpg" alt="Galería - Tarta Boda Personalizada" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/euphoria-doble-chocolate.jpg" alt="Galería - Euphoria Doble Chocolate" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/carolina-1.jpg" alt="Galería - Tarta Boda Personalizada" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/euphoria-3-leches.jpg" alt="Galería - Euphoria Tres Leches" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/choco-rainbow.jpg" alt="Galería - Tarta Boda Personalizada" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/fettu-aniv-1.jpg" alt="Galería - Tarta Boda Personalizada" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/pink-roses-1.jpg" alt="Galería - Tarta Boda Personalizada" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/vip-pets-1.jpg" alt="Galería - Tarta Boda Personalizada" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/pastel-colors.jpg" alt="Galería - Tarta Boda Personalizada" loading="lazy">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/products/white-chocolate-1.jpg" alt="Galería - Tarta Boda Personalizada" loading="lazy">
+                        </div>
+                        <!-- Agrega más slides según necesites -->
+                    </div>
+                    <!-- Optional navigation/pagination -->
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev" aria-label="Anterior"></div>
+                    <div class="swiper-button-next" aria-label="Siguiente"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!--
-    
-    <!- Testimonios -> 
+    <!-- Testimonios ->
     <section class="testimonials" id="testimonios">
         <div class="container">
-            <h2>Lo que dicen nuestros clientes</h2>
+            <h2 data-aos="fade-up" data-aos-duration="700">Lo que dicen nuestros clientes</h2>
             <div class="testimonials-grid">
-                <div class="testimonial-card" itemscope itemtype="https://schema.org/Review">
-                    <div class="testimonial-content" itemprop="reviewBody">
-                        <p>¡La torta de mi boda fue increíble! No solo era hermosa, sino que también estaba deliciosa. Todos mis invitados preguntaron por Euphoria Sweet. Definitivamente los recomiendo.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">
-                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ana M." itemprop="image">
-                        </div>
-                        <div class="author-info">
-                            <h4 itemprop="author">Ana M.</h4>
-                            <p>Novia feliz</p>
-                        </div>
-                    </div>
+              
+              <!- Testimonio individual ->
+              <div class="testimonial-card" itemscope itemtype="https://schema.org/Review" data-aos="fade-right" data-aos-duration="700" data-aos-delay="100">
+                <div class="testimonial-content" itemprop="reviewBody">
+                  <p>La torta de cumpleaños estaba espectacular: fresca, hermosa y con un sabor increíble. ¡Superó todas mis expectativas!</p>
                 </div>
-                <div class="testimonial-card" itemscope itemtype="https://schema.org/Review">
-                    <div class="testimonial-content" itemprop="reviewBody">
-                        <p>Encargamos cupcakes para el cumpleaños de nuestra hija y fueron un éxito. Los niños los amaron y los padres también. El diseño personalizado con su personaje favorito fue perfecto.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">
-                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos R." itemprop="image">
-                        </div>
-                        <div class="author-info">
-                            <h4 itemprop="author">Carlos R.</h4>
-                            <p>Padre satisfecho</p>
-                        </div>
-                    </div>
+                <div class="testimonial-author">
+                  <div class="author-avatar">
+                    <img src="images/clients/ana-m.jpg" alt="Foto de Ana M., cliente de cumpleaños" itemprop="image" loading="lazy">
+                  </div>
+                  <div class="author-info">
+                    <h4 itemprop="author">Ana M.</h4>
+                    <p>Cliente de cumpleaños</p>
+                  </div>
                 </div>
-                <div class="testimonial-card" itemscope itemtype="https://schema.org/Review">
-                    <div class="testimonial-content" itemprop="reviewBody">
-                        <p>Soy cliente habitual de Euphoria Sweet para mis eventos corporativos. Sus productos siempre impresionan a mis clientes y colegas. La calidad y presentación son impecables.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">
-                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="María L." itemprop="image">
-                        </div>
-                        <div class="author-info">
-                            <h4 itemprop="author">María L.</h4>
-                            <p>Directora de Marketing</p>
-                        </div>
-                    </div>
-                </div>
+              </div>
+              <!- /Testimonio individual ->
+
             </div>
         </div>
-    </section>
-    -->
+    </section>-->
 
     <!-- CTA Section -->
     <section class="cta-section" id="contacto">
         <div class="container">
-            <h2>¡Solo hoy! 10% off en tu primer pedido</h2>
-            <p>Completa el formulario y nos pondremos en contacto contigo para crear el postre perfecto para tu ocasión especial.</p>
+            <!--<h2 data-aos="zoom-in" data-aos-duration="700">¡Solo hoy! 10% off en tu primer pedido</h2>-->
+            <p data-aos="fade-up" data-aos-duration="700">Completa el formulario y nos pondremos en contacto contigo para crear el postre perfecto para tu ocasión especial.</p>
             
-            <div class="cta-form">
+            <div class="cta-form" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150">
                 <form id="pedido-form" method="POST">
                     <div class="form-group">
                         <label for="nombre">Nombre completo</label>
@@ -211,7 +275,7 @@
                     </div>
                     <div class="form-group">
                         <label for="pedido">¿Qué te gustaría pedir?</label>
-                        <textarea id="pedido" name="pedido" rows="3" placeholder="Ej: Torta Red Velvet para 20 personas..." required aria-required="true"></textarea>
+                        <textarea id="pedido" name="pedido" rows="3" placeholder="Ej: Tarta de 3 leches con decoración de flores rojas y chocolate ..." required aria-required="true"></textarea>
                     </div>
                     <div class="form-group">
                         <label for="fecha">Fecha deseada para el pedido</label>
@@ -238,21 +302,15 @@
                     <h3>Euphoria Sweet</h3>
                     <p>Pastelería artesanal que crea momentos dulces e inolvidables con cada bocado.</p>
                     <div class="social-links">
-                        <a href="https://www.facebook.com/share/19jzMMBP5x/" aria-label="Facebook de Euphoria Sweet" id="facebook-link"><i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        <h3>Nuestras redes sociales</h3>
+                        <a href="https://www.facebook.com/share/19jzMMBP5x/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Euphoria Sweet" id="facebook-link"><i class="fab fa-facebook-f" aria-hidden="true"></i>
                             Euphoria Sweet Bakery
                         </a>
-                        <a href="https://www.instagram.com/euphoria_sweet_bakery?igsh=amFpaWZtb2NubnFp" aria-label="Instagram de Euphoria Sweet" id="instagram-link"><i class="fab fa-instagram" aria-hidden="true"></i>
+                        <a href="https://www.instagram.com/euphoria_sweet_bakery?igsh=amFpaWZtb2NubnFp" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Euphoria Sweet" id="instagram-link"><i class="fab fa-instagram" aria-hidden="true"></i>
                             @euphoria_sweet_bakery
                         </a>
                     </div>
                 </div>
-                <!--<div class="footer-column">
-                    <h3>Horarios</h3>
-                    <p>Lunes a Viernes: 8am - 6pm</p>
-                    <p>Sábados: 9am - 4pm</p>
-                    <p>Domingos: Cerrado</p>
-                </div>
-                -->
                 <div class="footer-column">
                     <h3>Contacto</h3>
                     <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span itemprop="address">Ciudad de Matanzas</span></p>
@@ -288,8 +346,15 @@
         </div>
     </div>
 
-    <!-- Enlace al archivo JavaScript -->
+    <!-- LIBS: AOS, Swiper, GSAP -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    
+    <!-- Tu archivo JS original (mantiene lógica de formulario, modal, WhatsApp) -->
     <script src="scripts/app.js"></script>
 </body>
 </html>
+
 

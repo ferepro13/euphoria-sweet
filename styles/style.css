@@ -115,7 +115,7 @@ nav ul li a:hover { color: var(--rosa-oscuro); }
    Hero Section
    ============================= */
 .hero {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.95)), url('../images/cake-y-cupcakes.jpg') center/cover no-repeat;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.95)), url('../images/page/cake-y-cupcakes.jpg') center/cover no-repeat;
     height: 100vh;
     display: flex;
     align-items: center;
@@ -148,15 +148,44 @@ nav ul li a:hover { color: var(--rosa-oscuro); }
 
 .products-grid, .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
 .product-card { background: var(--blanco); border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s ease; border-radius: 30px;}
-.product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); }
 .product-image { height: 250px; overflow: hidden;}
 .product-image img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s ease; }
-.product-card:hover, .product-card:active, .product-image img { transform: scale(1.1); }
+.product-card:hover, .product-card:active, .product-image img:hover, .product-image img:active { transform: scale(1.1);}
 .product-info { padding: 20px; text-align: center; }
 
 .testimonials { background-color: var(--gris-claro); }
 .testimonial-card { background: var(--blanco); padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; }
 .testimonial-card::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--rosa-pastel); position: absolute; top: 10px; left: 20px; opacity: 0.5; }
+
+/* Ajustes adicionales para testimonios */
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    gap: 15px;
+  }
+  
+  .author-avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  .author-info h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--negro-elegante);
+  }
+  
+  .author-info p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #777;
+  }
 
 .cta-section { background: linear-gradient(135deg, var(--rosa-pastel), var(--dorado)); text-align: center; color: var(--blanco); }
 .cta-section h2 { color: var(--blanco); margin-bottom: 20px; }
@@ -226,3 +255,65 @@ footer { background: var(--negro-elegante); color: var(--blanco); padding: 50px 
     .order-summary { max-height: 120px; }
 }
 
+/* mod visual pasteleria*/
+
+/* ------------------------------
+   Ajustes para Swiper / Carousel
+   ------------------------------ */
+   .products-carousel { margin-top: 40px; }
+
+   /* Asegura que las imágenes del slide mantengan proporción y encajen */
+   .swiper-container {
+     width: 120%;
+     padding: 0px 0;
+     height: 400px; /* 300px*/
+     background: linear-gradient(45deg, var(--rosa-claro), var(--gris-claro));
+   }
+   .swiper-wrapper { align-items: center; }
+   .swiper-slide {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border-radius: 16px;
+     overflow: hidden;
+     background: #fff; 
+     box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+     padding: 10px; /* 10px */
+     height: 320px;
+     position: relative;
+   }
+   .swiper-slide img {
+     width: 100%;
+     height: 300px; 
+     object-fit: cover;
+     display: block;
+     border-radius: 8px;
+   }
+   
+   /* botones de navegación Swiper (estilo neutro que encaja con tu tema) */
+   .swiper-button-next, .swiper-button-prev {
+     color: var(--color-principal);
+     top: 50%;
+     transform: translateY(-50%);
+     width: 40px;
+     height: 40px;
+     border-radius: 50%;
+     background: rgba(255,255,255,0.9);
+     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+   }
+   
+   /* Paginación */
+   .swiper-pagination-bullet {
+     background: rgba(0,0,0,0.2);
+     opacity: 1;
+   }
+   .swiper-pagination-bullet-active {
+     background: var(--color-principal);
+   }
+   
+   /* Pequeño ajuste responsive para slides */
+   @media (max-width: 576px) {
+     .swiper-slide img { height: 160px; }
+   }
+   
+   

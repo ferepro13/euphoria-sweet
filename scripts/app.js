@@ -194,7 +194,7 @@ document.getElementById('whatsapp-primary').addEventListener('click', function(e
         return;
     }
 
-    // ✅ Validación extra: formato de teléfono (7 a 15 dígitos, opcional "+")
+    // ✅ Validación extra: formato de teléfono (6 a 15 dígitos, opcional "+")
     const regexTelefono = /^\+?\d{6,15}$/;
     if (!regexTelefono.test(telefono)) {
         mensaje = "Por favor introduce un número de teléfono válido"
@@ -232,7 +232,7 @@ confirmButton.addEventListener('click', function() {
         const fechaFormateada = new Date(fecha).toLocaleDateString('es-ES', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
         });
-        const mensaje = `Hola, mi nombre es ${nombre}. Quisiera hacer un pedido de:\n\n${pedido}\n\nPara la fecha: ${fechaFormateada}\n\nMi teléfono es: ${telefono}`;
+        const mensaje = `Hola, mi nombre es ${nombre}. Quisiera hacer un pedido de:\n*${pedido}*\nPara la fecha: ${fechaFormateada}\nMi teléfono es: ${telefono}`;
         const numeroWhatsApp = '5359615456';
         enviarAWhatsApp(numeroWhatsApp, mensaje);
     } else if (confirmButton.textContent.includes("correo")) {
@@ -259,32 +259,25 @@ document.getElementById('email-alternative').addEventListener('click', function(
 
     // ❌ Validación de campos vacíos
     if (!nombre || !telefono || !pedido || !fecha) {
-        const errorToast = document.createElement('div');
-        errorToast.textContent = '❌ Por favor completa todos los campos';
-        errorToast.style.position = 'fixed';
-        errorToast.style.bottom = '20px';
-        errorToast.style.right = '20px';
-        errorToast.style.backgroundColor = '#ff4757';
-        errorToast.style.color = 'white';
-        errorToast.style.padding = '10px 15px';
-        errorToast.style.borderRadius = '5px';
-        errorToast.style.zIndex = '2001';
-        document.body.appendChild(errorToast);
-        setTimeout(() => errorToast.remove(), 3000);
+        mensaje = "Por favor completa todos los campos"
+        mensajeError(mensaje);
         return;
     }
 
     // ✅ Validación extra: longitud mínima del pedido
     if (pedido.length < 10) {
-        alert("El pedido debe tener al menos 10 caracteres");
+        mensaje = "El pedido debe tener al menos 10 caracteres"
+        mensajeError(mensaje);
         return;
     }
 
     // ✅ Validación extra: formato de teléfono
     const regexTelefono = /^\+?\d{6,15}$/;
     if (!regexTelefono.test(telefono)) {
-        alert("Por favor introduce un número de teléfono válido");
+        mensaje = "Por favor introduce un número de teléfono válido"
+        mensajeError(mensaje);
         return;
+        
     }
 
     confirmButton.textContent = "Enviar correo";
@@ -292,6 +285,68 @@ document.getElementById('email-alternative').addEventListener('click', function(
     mostrarModalConfirmacion(nombre, pedido, fecha);
     window.pendingOrderData = { nombre, telefono, pedido, fecha };
 });
+
+// Inicialización de AOS, Swiper y GSAP
+
+    // AOS init
+    AOS.init({
+        duration: 700,
+        easing: 'ease-out-cubic',
+        once: true, // anima solo la primera vez
+        mirror: false
+    });
+
+    // Swiper init para productos (galería)
+    
+    const productsSwiper = new Swiper('#products-swiper', {
+        slidesPerView: 1.1,
+        spaceBetween: 16,
+        loop: true,
+        centeredSlides: true,
+        grabCursor: true,
+        speed: 500,
+        pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+        },
+        navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev'
+        },
+        breakpoints: {
+        576: { slidesPerView: 1.5 },
+        768: { slidesPerView: 2.2 },
+        992: { slidesPerView: 3 },
+        1200: { slidesPerView: 3.5 }
+        },
+        autoplay: { delay: 3500, disableOnInteraction: false }
+    });
+  
+    // Función para establecer el color de fondo del carrusel
+    function setCarouselBackground(color) {
+        const carousel = document.getElementById('products-swiper');
+        if (carousel) {
+            carousel.style.backgroundColor = color;
+        }
+    }
+
+    // Ejemplo de uso: establecer color de fondo
+    //setCarouselBackground('#f0c9c9'); // Color gris claro #f0f0f0
+
+    // GSAP: animaciones hero y micro-interacciones
+    document.addEventListener('DOMContentLoaded', function() {
+    // Entrada del hero (h1 -> p -> botones)
+    gsap.from('.hero-title', { y: -20, opacity: 0, duration: 0.9, delay: 0.4, ease: 'power2.out' });
+    gsap.from('.hero-sub', { y: 10, opacity: 0, duration: 0.9, delay: 0.55, ease: 'power2.out' });
+    //gsap.from('.hero-buttons a', { y: 10, opacity: 0, duration: 0.8, delay: 0.8, stagger: 0.12, ease: 'power2.out' });
+
+    // Pequeña animación en hover para botones (usa event listeners para mantener compatibilidad)
+    const btns = document.querySelectorAll('.btn, .product-btn');
+    btns.forEach(b => {
+      b.addEventListener('mouseenter', () => gsap.to(b, { scale: 1.03, duration: 0.18, ease: 'power1.out' }));
+      b.addEventListener('mouseleave', () => gsap.to(b, { scale: 1, duration: 0.18, ease: 'power1.out' }));
+    });
+  });
 
 });
 
