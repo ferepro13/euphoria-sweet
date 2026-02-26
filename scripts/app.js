@@ -330,11 +330,9 @@ document.getElementById('email-alternative').addEventListener('click', function(
         }
     }
 
-    // Ejemplo de uso: establecer color de fondo
     //setCarouselBackground('#f0c9c9'); // Color gris claro #f0f0f0
 
     // GSAP: animaciones hero y micro-interacciones
-    document.addEventListener('DOMContentLoaded', function() {
     // Entrada del hero (h1 -> p -> botones)
     gsap.from('.hero-title', { y: -20, opacity: 0, duration: 0.9, delay: 0.4, ease: 'power2.out' });
     gsap.from('.hero-sub', { y: 10, opacity: 0, duration: 0.9, delay: 0.55, ease: 'power2.out' });
@@ -346,7 +344,6 @@ document.getElementById('email-alternative').addEventListener('click', function(
       b.addEventListener('mouseenter', () => gsap.to(b, { scale: 1.03, duration: 0.18, ease: 'power1.out' }));
       b.addEventListener('mouseleave', () => gsap.to(b, { scale: 1, duration: 0.18, ease: 'power1.out' }));
     });
-  });
 
 });
 
