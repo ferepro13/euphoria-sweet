@@ -94,9 +94,10 @@ header {
     background-color: var(--rosa-claro);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     position: fixed;
-    width: 100%;
+    width: 100vw;
     z-index: 1000;
-} 
+}
+header span {font-size: 1.6rem;}
 
 .header-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
 .logo { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--rosa-oscuro); display: flex; align-items: center; }
@@ -328,7 +329,7 @@ footer { background: var(--negro-elegante); color: var(--blanco); padding: 50px 
    
    /* Pequeño ajuste responsive para slides */
    @media (max-width: 576px) {
-     .swiper-slide img { height: 160px; }
+     .swiper-slide img { height: 80%; }
    }
    
    
