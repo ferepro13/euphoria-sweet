@@ -110,22 +110,23 @@ nav ul li a { font-weight: 600; transition: color 0.3s; }
 nav ul li a:hover { color: var(--rosa-oscuro); }
 
 .mobile-menu { display: none; font-size: 1.5rem; cursor: pointer; z-index: 2001;}
-/*.mobile-menu i {color:  var(--rosa-oscuro);}*/
+/*.mobile-menu i {color:  var(--rosa-oscuro);}*
 
 /* =============================
    Hero Section
    ============================= */
 .hero {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.95)), url('../images/page/cake-y-cupcakes.jpeg') center/cover no-repeat;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.35)), 
+    url('../images/page/image4.jpeg') center/cover no-repeat;
     height: 100vh;
     display: flex;
     align-items: center;
     text-align: center;
-    padding-top: 80px;
+    padding-top: 5rem;
 }
 .hero-content { max-width: 800px; margin: 0 auto; padding: 20px; }
-.hero h1 { color: var(--rosa-oscuro); margin-bottom: 20px; animation: fadeInDown 1s ease; }
-.hero p { font-size: 1.3rem; margin-bottom: 30px; color: var(--negro-elegante); animation: fadeInUp 1s ease; }
+.hero h1 { color: var(--rosa-oscuro); margin-bottom: 3rem; animation: fadeInDown 1s ease; font-weight: 700;}
+.hero p { font-size: 1.3rem; margin-bottom: 2rem; color: #000; animation: fadeInUp 1s ease; font-weight: 525;}
 .hero-buttons { display: flex; justify-content: center; gap: 20px; animation: fadeIn 1.5s ease; }
 
 /* =============================
@@ -253,6 +254,9 @@ footer { background: var(--negro-elegante); color: var(--blanco); padding: 50px 
 }
 
 @media (max-width: 576px) {
+    .hero {align-items: start; padding-top: 7.2rem;}
+    .hero h1 {margin-bottom: 4.2rem;}
+    .hero p {margin-bottom: 3.5rem;}
     h1 { font-size: 1.6rem; }
     h2 { font-size: 1.4rem; }
     h3 { font-size: 1.2rem; margin-bottom: 5px;}
@@ -332,7 +336,7 @@ footer { background: var(--negro-elegante); color: var(--blanco); padding: 50px 
    
    /* Pequeño ajuste responsive para slides */
    @media (max-width: 576px) {
-     .swiper-slide img { height: 80%; }
+     .swiper-slide img { height: 90%; }
    }
    
    
