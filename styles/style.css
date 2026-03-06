@@ -117,7 +117,7 @@ nav ul li a:hover { color: var(--rosa-oscuro); }
    ============================= */
 .hero {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.35)), 
-    url('../images/page/image4.jpeg') center/cover no-repeat;
+    url('../images/page/hearts.jpeg') 0 -60rem /cover no-repeat;
     height: 100vh;
     display: flex;
     align-items: center;
@@ -233,6 +233,8 @@ footer { background: var(--negro-elegante); color: var(--blanco); padding: 50px 
    Media Queries
    ============================= */
 @media (max-width: 992px) {
+    .hero {background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.35)), 
+      url('../images/page/image4.jpeg') center/cover no-repeat;}
     h1 { font-size: 2.2rem; }
     h2 { font-size: 1.8rem; }
 }
